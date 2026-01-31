@@ -1,4 +1,4 @@
-console.log('Hello');
+import {cart} from '../data/cart.js'
 
 //information of each product stored in an array
 
@@ -669,7 +669,7 @@ let productrendering = '';
 //generating html that sotres all the products to render it
 
 products.forEach((product , index) => {
-  html= `
+ const html= `
     <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -760,6 +760,5 @@ document.querySelectorAll('.add-to-cart-button').forEach((button) => {
       });
     }
 
-    console.log(cart);
   });
 });
