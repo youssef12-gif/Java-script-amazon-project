@@ -1,4 +1,12 @@
-export const cart = [];
+import { products } from "./products.js";
+
+export const cart = [
+ {
+  id:"e43638ce-6aa0-4b85-b27f-e1d07eb678c6" , 
+   quantity: 1
+}
+];
+
 
 export function addProduct(prID){
    let isFound = false;
@@ -17,4 +25,29 @@ export function addProduct(prID){
         quantity: 1
       });
     }
+}
+
+export function getTotalQuantity(){
+  let totalQuantity = 0;
+
+  for (let i=0 ; i<cart.length ; i++){
+    totalQuantity += cart[i].quantity;
+  }
+
+  return totalQuantity;
+}
+
+export function getTotalPrice(){
+  let price = 0;
+
+  for (let i=0 ; i<cart.length ; i++){
+     for(let j=0 ; j<products.length; j++){
+        if(cart[i].id === products[j].id){
+            price += (cart[i].quantity * products[j].priceCents);
+            break;
+        }
+     }
+  }
+
+  return (price / 100).toFixed(2);
 }
