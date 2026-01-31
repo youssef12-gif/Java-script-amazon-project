@@ -715,7 +715,8 @@ products.forEach((product , index) => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary "  
+           data-product-id="${product.id}">
             Add to Cart
           </button>
         </div>
@@ -726,3 +727,39 @@ products.forEach((product , index) => {
 });
 
 document.querySelector('.products-grid').innerHTML = productrendering;
+
+//adding to the cart 
+
+//cart-quantity
+
+document.querySelectorAll('.add-to-cart-button').forEach((button) => {
+  button.addEventListener('click', () => {
+
+    // cart quantity UI
+    const qtyElement = document.querySelector('.cart-quantity');
+    qtyElement.innerHTML = Number(qtyElement.innerHTML) + 1;
+
+    // product name from dataset ✅
+    const prID = button.dataset.productId;
+
+    // add/update cart
+    let isFound = false;
+
+    for (let i = 0; i < cart.length; i++) {
+      if (cart[i].id === prID) {
+        cart[i].quantity++;
+        isFound = true;
+        break;
+      }
+    }
+
+    if (!isFound) {
+      cart.push({
+        id: prID,
+        quantity: 1
+      });
+    }
+
+    console.log(cart);
+  });
+});
