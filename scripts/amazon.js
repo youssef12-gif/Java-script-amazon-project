@@ -3,6 +3,7 @@ import { products } from '../data/products.js';
 
 let productrendering = '';
 
+
 //generating html that sotres all the products to render it
 
 products.forEach((product , index) => {
