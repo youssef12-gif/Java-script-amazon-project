@@ -4,7 +4,10 @@ import { products } from '../data/products.js';
 
 let summaryRendering = '';
 
-function updateOrderSummary(name , image , price , orderQuantity){
+    let firstPassed = false;
+
+
+function updateOrderSummary(name , image , price , orderQuantity , id){
 
   const orderSummary=`<div class="order-summary">
           <div class="cart-item-container">
@@ -43,7 +46,7 @@ function updateOrderSummary(name , image , price , orderQuantity){
                 <div class="delivery-option">
                   <input type="radio" checked
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="${id}">
                   <div>
                     <div class="delivery-option-date">
                       Tuesday, June 21
@@ -56,7 +59,7 @@ function updateOrderSummary(name , image , price , orderQuantity){
                 <div class="delivery-option">
                   <input type="radio"
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="${id}">
                   <div>
                     <div class="delivery-option-date">
                       Wednesday, June 15
@@ -69,7 +72,7 @@ function updateOrderSummary(name , image , price , orderQuantity){
                 <div class="delivery-option">
                   <input type="radio"
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="${id}">
                   <div>
                     <div class="delivery-option-date">
                       Monday, June 13
@@ -136,22 +139,28 @@ function updatePaymentSummary(){
 }
 
 
+
 cart.forEach((Product) => {
-    let name , image , price , orderQuantity;
+    let name , image , price , orderQuantity , ID;
     for(let i = 0 ; i< products.length ; i++){
         if(products[i].id === Product.id){
            name = products[i].name;
            image = products[i].image;
            price = products[i].priceCents;
            orderQuantity = Product.quantity;
+           ID = products[i].id;
 
            //call function
-           updateOrderSummary(name , image , price , orderQuantity);
+           updateOrderSummary(name , image , price , orderQuantity , ID);
+
+           if(!firstPassed){
+            firstPassed = true;
+            updatePaymentSummary();
+           }
         }
     }
 })
 
-updatePaymentSummary();
 
 document.querySelector('.checkout-grid').innerHTML = summaryRendering;
 
