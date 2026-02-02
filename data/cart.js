@@ -19,7 +19,7 @@ export function addProduct(prID){
   }
 
   if (!isFound) {
-    cart.push({ id: prID, quantity: 1 });
+    cart.push({ id: prID, quantity: 1 , deliveryOptionID: 3 });
   }
 
   saveToStorage();
