@@ -3,6 +3,8 @@ import { products } from "./products.js";
 
 export let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
+localStorage.removeItem('cart');
+
 function saveToStorage(){
   localStorage.setItem('cart', JSON.stringify(cart));
 }
@@ -19,7 +21,7 @@ export function addProduct(prID){
   }
 
   if (!isFound) {
-    cart.push({ id: prID, quantity: 1 , deliveryOptionID: 3 });
+    cart.push({ id: prID, quantity: 1 , deliveryOptionID: '1' });
   }
 
   saveToStorage();
