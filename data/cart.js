@@ -1,3 +1,4 @@
+import { deliveryOptions } from "./delivery.js";
 import { products } from "./products.js";
 
 
@@ -21,7 +22,7 @@ export function addProduct(prID){
   }
 
   if (!isFound) {
-    cart.push({ id: prID, quantity: 1 , deliveryOptionID: '1' });
+    cart.push({ id: prID, quantity: 1 , deliveryOptionID: '2' });
   }
 
   saveToStorage();
@@ -43,10 +44,30 @@ export function getTotalPrice(){
      }
   }
 
-  return (price / 100).toFixed(2);
+  return price;
+}
+
+export function getTotalShipping(){
+   let shipping = 0;
+
+   for(let i=0  ; i<cart.length ; i++){
+       for(let j =0 ; j < deliveryOptions.length; j++){
+          if(cart[i].deliveryOptionID === deliveryOptions[j].id){
+            shipping+= deliveryOptions[j].priceCents;
+            break;
+          }
+       }
+   }
+
+   return shipping ;
 }
 
 export function removeFromCart(productID){
   cart = cart.filter(item => item.id !== productID);
   saveToStorage();
+}
+
+
+export function fixedMoney(price){
+  return (Math.round(price)/100).toFixed(2);
 }
