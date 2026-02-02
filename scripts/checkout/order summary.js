@@ -28,9 +28,7 @@ export function renderCheckout() {
         // get selected delivery option
         let deliveryOptionElement;
         deliveryOptions.forEach((option) => {
-           console.log(option.id , cartItem.deliveryOptionID);
           if (option.id === cartItem.deliveryOptionID) {
-            console.log('success');
             deliveryOptionElement = option;
           }
         });
