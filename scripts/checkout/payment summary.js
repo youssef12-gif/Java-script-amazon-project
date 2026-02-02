@@ -16,7 +16,7 @@ export function renderPayment(){
   const total_price = getTotalPrice();
   const total_shipping = getTotalShipping();
 
-  const total_before_taxes = total_price + total_price;
+  const total_before_taxes = total_price + total_shipping;
 
   const estimatedTaxes =(0.1 * total_before_taxes) ;
 

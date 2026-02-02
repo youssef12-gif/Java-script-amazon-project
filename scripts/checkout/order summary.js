@@ -7,9 +7,7 @@ import {
 
 import { products } from '../../data/products.js';
 import { deliveryOptions, formatOptionDate } from '../../data/delivery.js';
-
-// Optional: clear cart on refresh
-// localStorage.removeItem('cart');
+import { renderPayment } from './payment summary.js';
 
 export function renderCheckout() {
   let summaryRendering = '';
@@ -123,6 +121,7 @@ export function renderCheckout() {
     link.addEventListener('click', () => {
       const productid = link.dataset.productId;
       removeFromCart(productid);
+      renderPayment();
       renderCheckout(); // rerender
     });
   });
@@ -138,7 +137,7 @@ export function renderCheckout() {
           item.deliveryOptionID = deliveryOptionId;
         }
       });
-
+      renderPayment();
       renderCheckout(); // rerender to update delivery date
     });
   });
