@@ -1,4 +1,4 @@
-import {cart , addProduct} from '../data/cart.js'
+import {cart} from '../data/cart-class.js'
 import { products } from '../data/products.js';
 
 let productrendering = '';
@@ -20,14 +20,14 @@ products.forEach((product , index) => {
 
             <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${product.rating.stars * 10}.png">
+              src="${product.getStarsURL()}">
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $${(product.priceCents / 100.0).toFixed(2)}
+            $${product.getPrice()}
           </div>
 
 
@@ -79,9 +79,10 @@ function updateCartQuantity(){
 document.querySelectorAll('.add-to-cart-button').forEach((button) => {
   button.addEventListener('click', () => {
 
-    const prID = button.dataset.productId;
+
+    const prID = button.dataset.productId; 
     
     updateCartQuantity();
-    addProduct(prID);
+    cart.addProduct(prID);
   });
 });

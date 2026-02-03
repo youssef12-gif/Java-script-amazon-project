@@ -1,20 +1,16 @@
 import {
   cart,
-  getTotalQuantity,
-  getTotalPrice,
-  removeFromCart
-} from '../../data/cart.js';
+} from '../../data/cart-class.js';
 
 import { products } from '../../data/products.js';
 import { deliveryOptions, formatOptionDate } from '../../data/delivery.js';
 import { renderPayment } from './payment summary.js';
 
 export function renderCheckout() {
-  let summaryRendering = '';
- const total_quantity = getTotalQuantity();
-  const total_price = getTotalPrice();
 
-  cart.forEach((cartItem) => {
+  let summaryRendering = '';
+
+  cart.cartItems.forEach((cartItem) => {
     let name, image, price, orderQuantity, ID;
 
     for (let i = 0; i < products.length; i++) {
@@ -100,11 +96,9 @@ export function renderCheckout() {
                     </span>
                   </div>
                 </div>
-
                 ${deliveryOptionsHTML}
               </div>
             </div>
-          </div>
         `;
       }
     }
@@ -118,7 +112,7 @@ export function renderCheckout() {
   document.querySelectorAll('.js-delete-link').forEach((link) => {
     link.addEventListener('click', () => {
       const productid = link.dataset.productId;
-      removeFromCart(productid);
+      cart.removeFromCart(productid);
       renderPayment();
       renderCheckout(); // rerender
     });
@@ -130,7 +124,7 @@ export function renderCheckout() {
       const productId = radio.dataset.productId;
       const deliveryOptionId = radio.dataset.deliveryOptionId;
 
-      cart.forEach((item) => {
+      cart.cartItems.forEach((item) => {
         if (item.id === productId) {
           item.deliveryOptionID = deliveryOptionId;
         }
@@ -144,8 +138,9 @@ export function renderCheckout() {
   const placeOrderBtn = document.querySelector('.place-order-button');
   if (placeOrderBtn) {
     placeOrderBtn.addEventListener('click', () => {
-      localStorage.removeItem('cart'); // clear cart
-      cart.length = 0; // empty cart array
+    localStorage.removeItem('cart-oop');
+      cart.cartItems = [];
+      cart.saveToStorage();
       renderCheckout(); // rerender empty checkout
     });
   }

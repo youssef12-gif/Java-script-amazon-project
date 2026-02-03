@@ -2,12 +2,10 @@ import {
   cart,
   getTotalQuantity,
   getTotalPrice,
-  removeFromCart,
   getTotalShipping , 
   fixedMoney
-} from '../../data/cart.js';
+} from '../../data/cart-class.js';
 
-import { products } from '../../data/products.js';
 
 
 export function renderPayment(){

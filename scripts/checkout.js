@@ -3,5 +3,5 @@ import { renderPayment } from './checkout/payment summary.js';
 import  '../data/cart-class.js';
 
 // initial render
-renderCheckout();
+renderCheckout();   
 renderPayment();

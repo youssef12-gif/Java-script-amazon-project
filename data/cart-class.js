@@ -1,11 +1,17 @@
-class Cart{
+import { addProduct } from "./cart.js";
+import { deliveryOptions } from "./delivery.js";
+import { products } from "./products.js";
+
+
+
+export class Cart{
     cartItems;
     #localStorageKey ;
 
     constructor(localStorageKey){
         this.#localStorageKey = localStorageKey;
 
-        this.#loadFromStorage(this.#localStorageKey);
+        this.#loadFromStorage();
     }
     
      #loadFromStorage(){
@@ -19,7 +25,7 @@ class Cart{
 
       addProduct(prID){
       let isFound = false;
-      for(let i=0; i<this.cartItems.length; i++){
+      for(let i=0; i < this.cartItems.length; i++){
         if(this.cartItems[i].id === prID){
           this.cartItems[i].quantity++;
           isFound = true;
@@ -43,8 +49,45 @@ class Cart{
 
 
 
-const cart = new Cart('cart-oop');
-const businessCart = new Cart('cart-buisness');
-        
+export let cart = new Cart('cart-oop');
 
-console.log(cart, businessCart);
+export function getTotalQuantity(){
+  return cart.cartItems.reduce((total, item) => total + item.quantity, 0);
+}
+
+export function getTotalPrice(){
+  let price = 0;
+
+  for (let i = 0; i < cart.cartItems.length; i++){
+     for(let j = 0; j < products.length; j++){
+        if(cart.cartItems[i].id === products[j].id){
+            price += cart.cartItems[i].quantity * products[j].priceCents;
+            break;
+        }
+     }
+  }
+
+  return price;
+}
+
+export function getTotalShipping(){
+   let shipping = 0;
+
+   for(let i=0  ; i<cart.cartItems.length ; i++){
+       for(let j =0 ; j < deliveryOptions.length; j++){
+          if(cart.cartItems[i].deliveryOptionID === deliveryOptions[j].id){
+            shipping+= deliveryOptions[j].priceCents;
+            break;
+          }
+       }
+   }
+
+   return shipping ;
+}
+
+
+
+export function fixedMoney(price){
+  return (Math.round(price)/100).toFixed(2);
+}
+
