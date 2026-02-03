@@ -1,4 +1,4 @@
-import { fixedMoney } from "../javascript-amazon-project/data/cart.js";
+import { fixedMoney } from "../data/cart.js";
 
 describe('test suite: format currency' , () => {
     it('convert cents into dollars' , () => {

@@ -1,12 +1,17 @@
 import { deliveryOptions } from "./delivery.js";
 import { products } from "./products.js";
 
+export let cart; 
 
-export let cart = JSON.parse(localStorage.getItem('cart')) || [];
+loadFromStorage();
+
+export function loadFromStorage(){
+ cart = JSON.parse(localStorage.getItem('cart')) || [];
+}
 
 localStorage.removeItem('cart');
 
-function saveToStorage(){
+export function saveToStorage(){
   localStorage.setItem('cart', JSON.stringify(cart));
 }
 
