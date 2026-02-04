@@ -1,11 +1,14 @@
 import {
   cart,
+  loadCart,
 } from '../../data/cart-class.js';
 
 import { products } from '../../data/products.js';
 import { deliveryOptions, formatOptionDate } from '../../data/delivery.js';
 import { renderPayment } from './payment summary.js';
 
+
+loadCart();
 
 export function renderCheckout() {
 
