@@ -6,6 +6,7 @@ import { products } from '../../data/products.js';
 import { deliveryOptions, formatOptionDate } from '../../data/delivery.js';
 import { renderPayment } from './payment summary.js';
 
+
 export function renderCheckout() {
 
   let summaryRendering = '';
