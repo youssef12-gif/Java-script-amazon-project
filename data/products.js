@@ -21,9 +21,32 @@ class Product{
 
   getPrice(){
     return fixedMoney(this.priceCents);
+ }
 
-};
+  extraInfo(){
+    return '';
+  }
 }
+
+
+export class Clothing extends Product{
+  sizeLinkChart ; 
+
+  constructor(productDetails){
+    super(productDetails);   
+    this.sizeLinkChart = productDetails.sizeChartLink;
+  }
+
+  extraInfo(){
+    // super.extraInfo();
+    return `<a href="${this.sizeLinkChart}" target="_blank">
+      clothing size  
+    </a>`
+  }
+};
+
+
+
 
 
 export const products = [
@@ -686,5 +709,8 @@ export const products = [
     ]
   }
 ].map((productDetails) => {
+   if(productDetails.type === 'clothing'){
+    return new Clothing(productDetails);
+   }
   return new Product(productDetails);
 });

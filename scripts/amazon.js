@@ -1,5 +1,5 @@
 import {cart} from '../data/cart-class.js'
-import { products } from '../data/products.js';
+import { products , Clothing } from '../data/products.js';
 
 let productrendering = '';
 
@@ -7,6 +7,7 @@ let productrendering = '';
 //generating html that sotres all the products to render it
 
 products.forEach((product , index) => {
+  console.log(product instanceof Clothing)
  const html= `
     <div class="product-container">
           <div class="product-image-container">
@@ -45,8 +46,9 @@ products.forEach((product , index) => {
               <option value="10">10</option>
             </select>
           </div>
+            ${product.extraInfo()} 
 
-            <div class="product-spacer"></div>
+          <div class="product-spacer"></div>
 
           <div class="added-to-cart">
             <img src="images/icons/checkmark.png">
