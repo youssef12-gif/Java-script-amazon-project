@@ -7,7 +7,6 @@ let productrendering = '';
 //generating html that sotres all the products to render it
 
 products.forEach((product , index) => {
-  console.log(product instanceof Clothing)
  const html= `
     <div class="product-container">
           <div class="product-image-container">
