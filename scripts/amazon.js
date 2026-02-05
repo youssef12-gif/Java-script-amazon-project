@@ -1,9 +1,11 @@
 import {cart} from '../data/cart-class.js'
-import { products , loadProducts } from '../data/products.js';
+import { products , loadProductsFetch } from '../data/products.js';
 
 
 
-loadProducts(renderProductsGrid);
+loadProductsFetch().then(() => {
+  renderProductsGrid();
+})
 //generating html that sotres all the products to render it
 
 export function renderProductsGrid(){

@@ -1,9 +1,11 @@
 import {renderCheckout} from './checkout/order summary.js';
 import { renderPayment } from './checkout/payment summary.js';
 import  '../data/cart-class.js';
-import { loadProducts, products } from '../data/products.js';
+import  '../data/products.js';
 import { loadCart } from '../data/cart-class.js';
+import { loadProductsFetch } from '../data/products.js';
 //import '../data/backend.js';
+
 
 
 // new Promise((resolve) => {
@@ -17,11 +19,7 @@ import { loadCart } from '../data/cart-class.js';
 
 
 Promise.all([
-    new Promise((resolve) => {
-    loadProducts(() => {
-    resolve();
-    });
- }),
+   loadProductsFetch(),
   new Promise((resolve) => {
      loadCart(() => {
      resolve();

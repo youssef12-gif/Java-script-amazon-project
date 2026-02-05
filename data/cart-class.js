@@ -92,6 +92,8 @@ export function fixedMoney(price){
 }
 
 
+
+
 export function loadCart(fun){
   const xhr = new XMLHttpRequest();
 
