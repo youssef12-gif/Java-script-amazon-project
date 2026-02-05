@@ -8,20 +8,24 @@ import { loadProductsFetch } from '../data/products.js';
 
 
  async function loadPage(){
+     try{
+       await loadProductsFetch();
 
-    await loadProductsFetch();
-
-    await new Promise((resolve) => {
-            loadCart(() => {
-            resolve();
+       await new Promise((resolve) => {
+               loadCart(() => {
+               resolve();
+               })
             })
-         })
 
-    renderCheckout();
-    renderPayment();
-} 
+      renderCheckout();
+      renderPayment();
+     } catch(error){
+          console.log('ERRORRR');
+     }
+   
+}
 
-loadPage();
+ loadPage();
 // new Promise((resolve) => {
 //    loadProducts(() => {
 //       resolve();

@@ -16,6 +16,8 @@ export function loadProductsFetch(){
         return new Product(productDetails);
       });
 
+   }).catch(() => {
+     console.log('Unexpected error , please try again!!');
    })
 
    return promise;
