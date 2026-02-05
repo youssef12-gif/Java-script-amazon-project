@@ -7,7 +7,21 @@ import { loadProductsFetch } from '../data/products.js';
 //import '../data/backend.js';
 
 
+ async function loadPage(){
 
+    await loadProductsFetch();
+
+    await new Promise((resolve) => {
+            loadCart(() => {
+            resolve();
+            })
+         })
+
+    renderCheckout();
+    renderPayment();
+} 
+
+loadPage();
 // new Promise((resolve) => {
 //    loadProducts(() => {
 //       resolve();
@@ -18,17 +32,17 @@ import { loadProductsFetch } from '../data/products.js';
 // });
 
 
-Promise.all([
-   loadProductsFetch(),
-  new Promise((resolve) => {
-     loadCart(() => {
-     resolve();
-    })
- })
-]).then(() => {
-  renderCheckout();
-  renderPayment();
-});
+// Promise.all([
+//    loadProductsFetch(),
+//   new Promise((resolve) => {
+//      loadCart(() => {
+//      resolve();
+//     })
+//  })
+// ]).then(() => {
+//   renderCheckout();
+//   renderPayment();
+// });
 
 
 // new Promise((resolve) => {

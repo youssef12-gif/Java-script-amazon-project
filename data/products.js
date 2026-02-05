@@ -16,9 +16,6 @@ export function loadProductsFetch(){
         return new Product(productDetails);
       });
 
-
-    console.log('Added succesfully');
-
    })
 
    return promise;

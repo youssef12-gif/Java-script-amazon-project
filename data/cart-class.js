@@ -99,8 +99,6 @@ export function loadCart(fun){
 
   xhr.addEventListener('load' , () => {
 
-  console.log('Added Cart succesfully');
-
   console.log(xhr.response);
 
  fun();
